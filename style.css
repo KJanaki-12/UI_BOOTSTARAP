@@ -1,0 +1,132 @@
+.carousel-item img{
+    width: 100%;
+    height: 80%;
+    object-fit: cover;
+}
+
+.custom-image{
+    display: block;
+}
+
+.custom-image img{
+    width: 100%;
+    height: 70%;
+    object-fit: cover;
+}
+
+
+
+.custom-gallery img{
+    width: 100%;
+  height: 100%;
+  /* This is the most important line: it prevents stretching */
+  object-fit: cover; 
+  display: block;
+}
+
+.custom-gallery {
+  display: grid;
+  /* 4 columns: the first and last are wider based on your image */
+  grid-template-columns: 1.5fr 1fr 1fr 2fr;
+  /* Total height is 90% of the screen, rows divided proportionally */
+  grid-template-rows: repeat(3, 30vh); 
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.item {
+  background-color: #d3d3d3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: sans-serif;
+  color: #777;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+/* Logic to match your image layout */
+
+/* Item 1: Spans two rows on the left */
+.span-v {
+  grid-row: span 2;
+}
+
+/* Items 4 and 7: Spans across right-side columns if needed */
+.span-h {
+  grid-column: 4;
+}
+
+/* Item 9: The large bottom-right element */
+.span-bottom {
+  grid-column: 2 / span 3;
+}
+
+/* Card refinement */
+.custom-card {
+  transition: box-shadow 0.3s ease-in-out;
+  border: none; /* Cleaner look for shadowed cards */
+}
+
+/* Subtle shadow on hover for the card itself */
+.custom-card:hover {
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15) !important;
+}
+
+/* Smooth hover effect for the button */
+.custom-btn {
+  transition: all 0.3s ease;
+  border-radius: 25px; /* Aesthetic touch */
+  padding: 8px 25px;
+}
+
+.custom-btn:hover {
+  transform: translateY(-2px); /* Slight lift effect */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  filter: brightness(1.1); /* Subtle color brightening */
+}
+
+/* Ensure images maintain a consistent height */
+.card-img-top {
+  height: 200px;
+  object-fit: cover;
+}
+
+/* Smooth scrolling for the whole page */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Footer Link Hover Effects */
+.footer-link {
+  transition: color 0.3s ease;
+}
+
+.footer-link:hover {
+  color: #0d6efd !important; /* Bootstrap Primary Blue */
+  padding-left: 5px; /* Subtle movement effect */
+}
+
+/* Back to Top Button Polish */
+.back-to-top {
+  border-radius: 20px;
+  padding: 5px 20px;
+  transition: all 0.3s ease;
+}
+
+.back-to-top:hover {
+  background-color: #0d6efd;
+  color: white;
+  transform: translateY(-3px);
+}
+
+/* Ensure footer stays at the bottom on short pages */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+footer {
+  margin-top: auto;
+}
